@@ -3996,8 +3996,11 @@ function applyContent(c){
   /* contact */
   var ct=c.contact||{};
   document.querySelectorAll("#page-contact .c-row").forEach(function(r){
-    var b=r.querySelector("b"), s=r.querySelector("span span, div span");
-    var val=r.querySelector("div > span"); if(!b||!val) return;
+    var b=r.querySelector("b"); if(!b) return;
+    /* value span = the span sitting next to the <b> label inside the text div.
+       (Pehle "div > span" icon wale .ic span ko pakad leta tha — isiliye value
+       icon box me ghus kar overlap hoti thi aur asli value kabhi badalti nahi thi.) */
+    var val=b.parentElement?b.parentElement.querySelector("span"):null; if(!val) return;
     var t=b.textContent;
     if(t==="Owner") val.textContent=ct.owner||val.textContent;
     if(t.indexOf("Phone")===0){ val.innerHTML='<a href="tel:'+esc((ct.phoneRaw||"").replace(/\s/g,""))+'">'+esc(ct.phone)+'</a> — call or WhatsApp, '+(ct.hours||""); }
