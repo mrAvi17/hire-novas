@@ -2611,7 +2611,7 @@
     <button class="adm-tab" data-tab="policies" type="button">Policies</button>
     <button class="adm-tab" data-tab="payseo" type="button">Payment &amp; SEO</button>
     <button class="adm-tab" data-tab="logo" type="button">Logo</button>
-    <button class="adm-tab" data-tab="setup" type="button">Setup &amp; Backup</button>
+    <button class="adm-tab" data-tab="setup" type="button">Backup</button>
    </div>
 
    <div class="adm-sec on" data-sec="contact"><div class="admin-card">
@@ -2672,13 +2672,6 @@
     <button class="btn btn-ghost" id="admBackup" type="button" style="width:100%;justify-content:center">⬇ Download Backup (content.json)</button>
     <label style="margin-top:14px">Backup wapas lagayein — file chunein</label>
     <label class="up-btn">📂 Restore from Backup<input id="admRestore" type="file" accept=".json,application/json" hidden /></label>
-    <details class="adm-advanced" id="admAdvanced">
-     <summary>Advanced — Token Badlo</summary>
-     <p>Publish seedha live site par jane ke liye GitHub token chahiye (repo: mrAvi17/hire-novas, sirf Contents Read + Write). Token yahan daalein — ye sirf aapke password se encrypt hokar save hota hai, page code me kabhi plain nahi dikhta.</p>
-     <label>GitHub Fine-Grained Token</label><input id="admToken" type="password" placeholder="github_pat_…" autocomplete="off" />
-     <button class="btn btn-ghost" id="admSaveToken" type="button" style="width:100%;justify-content:center">Save Token (Encrypted)</button>
-     <p class="adm-status" id="admTokenStatus"></p>
-    </details>
    </div></div>
 
    <div class="admin-card">
@@ -3918,7 +3911,7 @@
 /* ================= ADMIN PANEL + CONTENT SYSTEM ================= */
 (function(){
 "use strict";
-var GH_REPO="mrAvi17/hire-novas", GH_FILE="content.json";
+var GH_REPO="mrAvi17/hire-novas", GH_FILE="data:application/json;base64,ewogImNvbnRhY3QiOiB7CiAgIm93bmVyIjogIkFyeWFuIiwKICAicGhvbmUiOiAiKzkxIDgzOTQwIDE0MzEwIiwKICAicGhvbmVSYXciOiAiKzkxODM5NDAxNDMxMCIsCiAgImVtYWlsIjogIkN1c3RvbWVyc3VwcG9ydC5oaXJlbm92YUBnbWFpbC5jb20iLAogICJhZGRyZXNzIjogIkI5LCBQb2NrZXQgQiwgU2VjdG9yIDE5LCBOb2lkYSwgMjAxMzAxLCBVdHRhciBQcmFkZXNoLCBJbmRpYSIsCiAgImhvdXJzIjogIk1vbmRheSB0byBTYXR1cmRheSDCtyA5OjAwIEFNIOKAkyA3OjAwIFBNIgogfSwKICJoZXJvIjogewogICJwaWxsIjogIk1hbnBvd2VyIFNlcnZpY2UgQWNyb3NzIEluZGlhIiwKICAidGl0bGUiOiAiVGhlIFJpZ2h0IFBlcnNvbjxiciAvPjxzcGFuIGNsYXNzPVwiZ3JhZFwiPkZvciBFdmVyeSBOZWVkPC9zcGFuPiDigJQgSGlyZSBOb3ZhcyIsCiAgImhpbmRpIjogIk5lZWQgc3RhZmYgZm9yIHlvdXIgaG9tZSBvciBidXNpbmVzcz8gQ2hlY2tlZCBzdGFmZiBpcyBoZXJlLiIsCiAgImxlYWQiOiAiQ29vaywgQ2hlZiwgbnVyc2UsIGRvY3RvciwgZ3VhcmQsIGRyaXZlciBvciBoZWxwZXIg4oCUIGZvciB5b3VyIGhvbWUgb3IgeW91ciBidXNpbmVzcywgSGlyZSBOb3ZhcyBnaXZlcyB5b3UgPHN0cm9uZz5jaGVja2VkIGFuZCB0cnVzdGVkIHN0YWZmPC9zdHJvbmc+LCBtYXRjaGVkIHRvIHlvdXIgZXhhY3QgbmVlZC4iCiB9LAogImFubm91bmNlbWVudCI6IHsKICAib24iOiBmYWxzZSwKICAidGV4dCI6ICIiCiB9LAogInNob3dQaG9uZSI6IHRydWUsCiAic2VvIjogewogICJ0aXRsZSI6ICJIaXJlIE5vdmFzIOKAlCBNYW5wb3dlciBTZXJ2aWNlcyB8IFN0YWZmIEhpcmUiLAogICJkZXNjcmlwdGlvbiI6ICJIaXJlIE5vdmFzIOKAlCBNYW5wb3dlciBzZXJ2aWNlcyBhY3Jvc3MgSW5kaWEuIEhpcmUgdmVyaWZpZWQgQ29vaywgQ2hlZiwgbnVyc2UsIGRvY3RvciwgZ3VhcmQsIGRyaXZlciBhbmQgaGVscGVyIHN0YWZmIGZvciBob21lcyAmIGJ1c2luZXNzZXMuIENoZWNrZWQgc3RhZmYsIHF1aWNrIGpvaW5pbmcgYW5kIHJlcGxhY2VtZW50IHN1cHBvcnQuIENvbnRhY3Q6ICs5MSA4Mzk0MCAxNDMxMC4iCiB9LAogInBheW1lbnQiOiB7CiAgImRlbW9Ob3RlIjogIkRlbW8gbW9kZSDigJQgbm8gcmVhbCBtb25leSB3aWxsIGJlIGNoYXJnZWQuIFRoaXMgaXMgb25seSBhIGRlbW8gb2YgdGhlIHBheW1lbnQgYW5kIHJlY2VpcHQgZmxvdy4iLAogICJyYXpvcnBheU5vdGUiOiAiUmF6b3JwYXkgZ2F0ZXdheSBjb21pbmcgc29vbi4gV2hlbiB0aGUgY2xpZW50J3Mgb3duIFJhem9ycGF5IGFjY291bnQgaXMgYXBwcm92ZWQsIHBheW1lbnRzIHdpbGwgb3BlbiBoZXJlLiBObyBrZXkgb3IgVVBJIElEIGlzIHN0b3JlZCBvbiB0aGlzIHBhZ2UuIgogfSwKICJnc3ROb3RlIjogWwogICJBbGwgcGFja2FnZSBwcmljZXMgbWVudGlvbmVkIGFib3ZlIGFyZSBleGNsdXNpdmUgb2YgYXBwbGljYWJsZSBHU1QuIiwKICAiR1NUIHdpbGwgYmUgY2hhcmdlZCBhdCAxOCUgd2hlcmUgYXBwbGljYWJsZSB1bmRlciBJbmRpYW4gdGF4IGxhd3MuIiwKICAiVGhlIHJlY3J1aXRtZW50IHNlcnZpY2UgZmVlIGlzIHNlcGFyYXRlIGZyb20gdGhlIHNlbGVjdGVkIGVtcGxveWVlJ3Mgc2FsYXJ5LiIsCiAgIkVhY2ggcGFja2FnZSBjb3ZlcnMgb25lIHN0YWZmIHBsYWNlbWVudCByZXF1aXJlbWVudCB1bmxlc3Mgb3RoZXJ3aXNlIHNwZWNpZmllZCBpbiBhIHdyaXR0ZW4gcXVvdGF0aW9uLiIsCiAgIlJlcGxhY2VtZW50IHN1cHBvcnQgaXMgc3ViamVjdCB0byB0aGUgcGFja2FnZS1zcGVjaWZpYyB0ZXJtcyBhbmQgY29uZGl0aW9ucy4iLAogICJDb3Jwb3JhdGUgYW5kIGJ1bGsgcmVjcnVpdG1lbnQgc2VydmljZXMgYXJlIGF2YWlsYWJsZSBhdCBjdXN0b21pc2VkIHByaWNlcy4iCiBdLAogInBhY2thZ2VzIjogWwogIHsKICAgIm5hbWUiOiAiRXNzZW50aWFsIFBsYWNlbWVudCIsCiAgICJwcmljZSI6ICLigrk0LDk5OSIsCiAgICJ0YWciOiAiIiwKICAgImZlYXR1cmVzIjogWwogICAgIk9uZSBTdGFmZiBQbGFjZW1lbnQgUmVxdWlyZW1lbnQiLAogICAgIkNhbmRpZGF0ZSBTb3VyY2luZyIsCiAgICAiQmFzaWMgQ2FuZGlkYXRlIFNjcmVlbmluZyIsCiAgICAiSW50ZXJ2aWV3IENvb3JkaW5hdGlvbiIsCiAgICAiSm9pbmluZyBBc3Npc3RhbmNlIiwKICAgICIxIEZyZWUgUmVwbGFjZW1lbnQiLAogICAgIjcgRGF5cyBSZXBsYWNlbWVudCBWYWxpZGl0eSIKICAgXQogIH0sCiAgewogICAibmFtZSI6ICJQcm9mZXNzaW9uYWwgUGxhY2VtZW50IiwKICAgInByaWNlIjogIuKCuTYsOTk5IiwKICAgInRhZyI6ICJNT1NUIFBPUFVMQVIiLAogICAiZmVhdHVyZXMiOiBbCiAgICAiT25lIFN0YWZmIFBsYWNlbWVudCBSZXF1aXJlbWVudCIsCiAgICAiUHJpb3JpdHkgQ2FuZGlkYXRlIFNvdXJjaW5nIiwKICAgICJEZXRhaWxlZCBDYW5kaWRhdGUgU2NyZWVuaW5nIiwKICAgICJJbnRlcnZpZXcgU2NoZWR1bGluZyIsCiAgICAiSm9pbmluZyBBc3Npc3RhbmNlIiwKICAgICIyIEZyZWUgUmVwbGFjZW1lbnRzIiwKICAgICIxNSBEYXlzIFJlcGxhY2VtZW50IFZhbGlkaXR5IiwKICAgICJQcmlvcml0eSBDdXN0b21lciBTdXBwb3J0IgogICBdCiAgfSwKICB7CiAgICJuYW1lIjogIkVsaXRlIFBsYWNlbWVudCIsCiAgICJwcmljZSI6ICLigrk5LDk5OSIsCiAgICJ0YWciOiAiUFJFTUlVTSIsCiAgICJmZWF0dXJlcyI6IFsKICAgICJPbmUgU3RhZmYgUGxhY2VtZW50IFJlcXVpcmVtZW50IiwKICAgICJQcmVtaXVtIENhbmRpZGF0ZSBTb3VyY2luZyIsCiAgICAiRGV0YWlsZWQgQ2FuZGlkYXRlIFNjcmVlbmluZyIsCiAgICAiUHJpb3JpdHkgSW50ZXJ2aWV3IENvb3JkaW5hdGlvbiIsCiAgICAiRGVkaWNhdGVkIFJlY3J1aXRtZW50IEFzc2lzdGFuY2UiLAogICAgIjMgRnJlZSBSZXBsYWNlbWVudHMiLAogICAgIjMwIERheXMgUmVwbGFjZW1lbnQgVmFsaWRpdHkiLAogICAgIlByaW9yaXR5IEpvaW5pbmcgQXNzaXN0YW5jZSIsCiAgICAiRGVkaWNhdGVkIEN1c3RvbWVyIFN1cHBvcnQiCiAgIF0KICB9LAogIHsKICAgIm5hbWUiOiAiQ29ycG9yYXRlICYgQnVsayBSZWNydWl0bWVudCIsCiAgICJwcmljZSI6ICJDdXN0b20gUXVvdGF0aW9uIiwKICAgInRhZyI6ICIiLAogICAiZmVhdHVyZXMiOiBbCiAgICAiTXVsdGlwbGUgU3RhZmYgUmVjcnVpdG1lbnQiLAogICAgIkJ1bGsgQ2FuZGlkYXRlIFNvdXJjaW5nIiwKICAgICJEZWRpY2F0ZWQgUmVjcnVpdG1lbnQgQ29vcmRpbmF0b3IiLAogICAgIkNhbmRpZGF0ZSBTY3JlZW5pbmciLAogICAgIkludGVydmlldyBNYW5hZ2VtZW50IiwKICAgICJKb2luaW5nIENvb3JkaW5hdGlvbiIsCiAgICAiQ3VzdG9tIFJlcGxhY2VtZW50IFRlcm1zIiwKICAgICJEZWRpY2F0ZWQgQnVzaW5lc3MgU3VwcG9ydCIKICAgXQogIH0KIF0sCiAic2VydmljZXMiOiBbCiAgewogICAiaW1nIjogImFzc2V0cy9jb29rLWhvbWUuanBnIiwKICAgImFsdCI6ICJJbmRpYW4gaG9tZSBjb29rIHdvcmtpbmcgaW4gYSBob21lIGtpdGNoZW4iLAogICAiZW4iOiAiQ29vayIsCiAgICJoaSI6ICJDb29rIGZvciBob21lIiwKICAgImRlc2MiOiAiRXhwZXJpZW5jZWQgY29vayBmb3IgZGFpbHkgaG9tZSBjb29raW5nIOKAlCBmcmVzaCBtZWFscyBmb3IgdGhlIGZhbWlseSwganVzdCB0aGUgd2F5IHlvdSBsaWtlLiBOb3J0aCBJbmRpYW4sIFNvdXRoIEluZGlhbiDigJQgYWxsIHR5cGVzIG9mIGZvb2QuIiwKICAgImZvcm0iOiAiQ29vayIKICB9LAogIHsKICAgImltZyI6ICJhc3NldHMvY2hlZi5qcGciLAogICAiYWx0IjogIkluZGlhbiBjaGVmIGNvb2tpbmcgaW4gYSByZXN0YXVyYW50IGtpdGNoZW4iLAogICAiZW4iOiAiQ2hlZiIsCiAgICJoaSI6ICJDaGVmIGZvciBob3RlbCBhbmQgcmVzdGF1cmFudCIsCiAgICJkZXNjIjogIlRyYWluZWQgY2hlZiBmb3IgaG90ZWwsIHJlc3RhdXJhbnQgYW5kIGRoYWJhLiBOb3J0aCBJbmRpYW4sIFNvdXRoIEluZGlhbiwgQ2hpbmVzZSDigJQgYWxsIHR5cGVzIG9mIGZvb2QuIiwKICAgImZvcm0iOiAiQ2hlZiIKICB9LAogIHsKICAgImltZyI6ICJhc3NldHMvd2FpdGVyLmpwZyIsCiAgICJhbHQiOiAiSW5kaWFuIHdhaXRlciBpbiB1bmlmb3JtIGhvbGRpbmcgYSBzZXJ2aW5nIHRyYXkgaW4gYSByZXN0YXVyYW50IiwKICAgImVuIjogIldhaXRlciIsCiAgICJoaSI6ICJGb3IgaG90ZWxzLCByZXN0YXVyYW50cyBhbmQgcGFydGllcyIsCiAgICJkZXNjIjogIlRyYWluZWQgd2FpdGVyIGZvciBob3RlbCwgcmVzdGF1cmFudCwgZGhhYmEgYW5kIHBhcnRpZXMuIEZhc3QgYW5kIHBvbGl0ZSBzZXJ2aWNlIG9mIGZvb2QgYW5kIHRhYmxlcy4iLAogICAiZm9ybSI6ICJXYWl0ZXIiCiAgfSwKICB7CiAgICJpbWciOiAiYXNzZXRzL251cnNlLmpwZyIsCiAgICJhbHQiOiAiSW5kaWFuIG51cnNlIHNtaWxpbmcgaW4gYSBob3NwaXRhbCB3YXJkIiwKICAgImVuIjogIk51cnNlIiwKICAgImhpIjogIkZvciBob3NwaXRhbHMgYW5kIGhvbWUgcGF0aWVudHMiLAogICAiZGVzYyI6ICJUcmFpbmVkIG51cnNlIHN0YWZmIGZvciBob3NwaXRhbCwgY2xpbmljIGFuZCBjYXJlIG9mIHBhdGllbnRzIGF0IGhvbWUuIiwKICAgImZvcm0iOiAiTnVyc2UiCiAgfSwKICB7CiAgICJpbWciOiAiYXNzZXRzL2RvY3Rvci5qcGciLAogICAiYWx0IjogIkluZGlhbiBkb2N0b3Igd2l0aCBhIHN0ZXRob3Njb3BlIiwKICAgImVuIjogIkRvY3RvciIsCiAgICJoaSI6ICJGb3IgY2xpbmljcyBhbmQgaG9zcGl0YWxzIiwKICAgImRlc2MiOiAiUXVhbGlmaWVkIGRvY3RvciBmb3IgY2xpbmljLCBob3NwaXRhbCBhbmQgY29tcGFueS4gVmlzaXQgZHV0eSBvciBmdWxsLXRpbWUgZHV0eS4iLAogICAiZm9ybSI6ICJEb2N0b3IiCiAgfSwKICB7CiAgICJpbWciOiAiYXNzZXRzL2NhcmUuanBnIiwKICAgImFsdCI6ICJJbmRpYW4gY2FyZWdpdmVyIGhlbHBpbmcgYW4gZWxkZXJseSB3b21hbiBkcmluayB3YXRlciBhdCBob21lIiwKICAgImVuIjogIkVsZGVybHkgJiBQYXRpZW50IENhcmUiLAogICAiaGkiOiAiQ2FyZSBmb3Igb2xkIHBlb3BsZSBhbmQgcGF0aWVudHMiLAogICAiZGVzYyI6ICJBIGNhcmV0YWtlciB3aG8gbG9va3MgYWZ0ZXIgb2xkIHBlb3BsZSBhbmQgcGF0aWVudHMgYXQgaG9tZSB3aXRoIGxvdmUgYW5kIGNhcmUuIiwKICAgImZvcm0iOiAiRWxkZXJseSAvIFBhdGllbnQgQ2FyZSIKICB9LAogIHsKICAgImltZyI6ICJhc3NldHMvZ3VhcmQuanBnIiwKICAgImFsdCI6ICJJbmRpYW4gc2VjdXJpdHkgZ3VhcmQgaW4gdW5pZm9ybSBhdCBhIGdhdGUiLAogICAiZW4iOiAiU2VjdXJpdHkgR3VhcmQiLAogICAiaGkiOiAiRm9yIHNvY2lldHksIG9mZmljZSBhbmQgZmFjdG9yeSIsCiAgICJkZXNjIjogIkV4cGVyaWVuY2VkIGFuZCBmdWxseSBjaGVja2VkIHNlY3VyaXR5IGd1YXJkIGZvciBzb2NpZXR5LCBvZmZpY2UsIGZhY3RvcnkgYW5kIGJ1aWxkaW5nLiIsCiAgICJmb3JtIjogIlNlY3VyaXR5IEd1YXJkIgogIH0sCiAgewogICAiaW1nIjogImFzc2V0cy9kcml2ZXIuanBnIiwKICAgImFsdCI6ICJJbmRpYW4gZHJpdmVyIHNpdHRpbmcgaW4gYSBjYXIiLAogICAiZW4iOiAiRHJpdmVyIiwKICAgImhpIjogIkZvciBmYW1pbHkgYW5kIG9mZmljZSBjYXJzIiwKICAgImRlc2MiOiAiRHJpdmVyIHdpdGggYSBsaWNlbmNlIGFuZCBnb29kIGV4cGVyaWVuY2UsIGZvciBmYW1pbHksIG9mZmljZSBhbmQgYnVzaW5lc3MgY2Fycy4iLAogICAiZm9ybSI6ICJEcml2ZXIiCiAgfSwKICB7CiAgICJpbWciOiAiYXNzZXRzL2hlbHBlci5qcGciLAogICAiYWx0IjogIkluZGlhbiBoZWxwZXJzIHdvcmtpbmcgYXQgYSBjb25zdHJ1Y3Rpb24gc2l0ZSIsCiAgICJlbiI6ICJIZWxwZXIgJiBMYWJvdXIiLAogICAiaGkiOiAiRm9yIHNpdGUgYW5kIGRhaWx5IHdvcmsiLAogICAiZGVzYyI6ICJTdHJvbmcgaGVscGVyIHRlYW0gZm9yIGJ1aWxkaW5nIHdvcmssIGxvYWRpbmcsIHNoaWZ0aW5nIGFuZCBkYWlseSB3b3JrLiIsCiAgICJmb3JtIjogIkhlbHBlciAvIExhYm91ciIKICB9LAogIHsKICAgImltZyI6ICJhc3NldHMvY2xlYW5pbmcuanBnIiwKICAgImFsdCI6ICJJbmRpYW4gaG91c2VrZWVwaW5nIHRlYW0gY2xlYW5pbmcgYSBob21lIiwKICAgImVuIjogIkhvdXNla2VlcGluZyAmIENsZWFuaW5nIiwKICAgImhpIjogIkZvciBob21lLCBvZmZpY2UgYW5kIGhvdGVsIiwKICAgImRlc2MiOiAiVHJhaW5lZCBob3VzZWtlZXBpbmcgc3RhZmYgZm9yIGRhaWx5IGNsZWFuaW5nIG9mIGhvbWUsIG9mZmljZSBhbmQgaG90ZWwuIiwKICAgImZvcm0iOiAiSG91c2VrZWVwaW5nIC8gQ2xlYW5pbmciCiAgfSwKICB7CiAgICJpbWciOiAiYXNzZXRzL3RlY2guanBnIiwKICAgImFsdCI6ICJJbmRpYW4gZWxlY3RyaWNpYW4gcmVwYWlyaW5nIGFuIGVsZWN0cmljYWwgcGFuZWwiLAogICAiZW4iOiAiVGVjaG5pY2lhbiIsCiAgICJoaSI6ICJFbGVjdHJpY2lhbiwgcGx1bWJlciBhbmQgcmVwYWlyIHdvcmsiLAogICAiZGVzYyI6ICJTa2lsbGVkIHRlY2huaWNpYW4gZm9yIGVsZWN0cmljaWFuLCBwbHVtYmVyLCBBQyBhbmQgcmVwYWlyIHdvcmsuIiwKICAgImZvcm0iOiAiVGVjaG5pY2lhbiAoRWxlY3RyaWNpYW4gLyBQbHVtYmVyKSIKICB9LAogIHsKICAgImltZyI6ICJhc3NldHMvd2FyZWhvdXNlLmpwZyIsCiAgICJhbHQiOiAiSW5kaWFuIHdhcmVob3VzZSB3b3JrZXJzIHBhY2tpbmcgYm94ZXMiLAogICAiZW4iOiAiV2FyZWhvdXNlICYgRmFjdG9yeSBTdGFmZiIsCiAgICJoaSI6ICJGb3IgZ29kb3duIGFuZCBmYWN0b3J5IHdvcmsiLAogICAiZGVzYyI6ICJCaWcgc3RhZmYgdGVhbSBmb3IgcGFja2luZywgbG9hZGluZyBhbmQgZmFjdG9yeSBsaW5lIHdvcmsuIE1hbnkgcGVvcGxlIGF0IG9uZSB0aW1lIGFsc28uIiwKICAgImZvcm0iOiAiV2FyZWhvdXNlIC8gRmFjdG9yeSBTdGFmZiIKICB9LAogIHsKICAgImltZyI6ICJhc3NldHMvaGVyby10ZWFtLmpwZyIsCiAgICJhbHQiOiAiSW5kaWFuIG9mZmljZSBwcm9mZXNzaW9uYWxzIHdvcmtpbmcgYXQgYSBkZXNrIiwKICAgImVuIjogIk9mZmljZSBTdGFmZiIsCiAgICJoaSI6ICJGb3Igb2ZmaWNlIHdvcmsiLAogICAiZGVzYyI6ICJFZHVjYXRlZCBzdGFmZiBmb3Igb2ZmaWNlIGJveSwgcGVvbiwgcmVjZXB0aW9uIGFuZCBkYXRhIGVudHJ5IHdvcmsuIiwKICAgImZvcm0iOiAiT2ZmaWNlIFN0YWZmIgogIH0KIF0sCiAicG9saWNpZXMiOiB7fSwKICJsb2dvIjogImFzc2V0cy9sb2dvLWNsZWFyLnBuZyIsCiAibGFzdFB1Ymxpc2hlZCI6ICIiCn0=";
 var C=null, admPass="", ghToken="", polCache=null;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
@@ -4180,14 +4173,15 @@ function initAdmin(){
     window.scrollTo({top:0,behavior:"smooth"});
   });
   /* first-time setup detection */
-  fetch("data:application/json;base64,ewogInYiOiAxLAogIm5vdGUiOiAiRW5jcnlwdGVkIEdpdEh1YiB0b2tlbiBjb25maWcgaXMgY3JlYXRlZCBmcm9tIHRoZSBBZG1pbiBQYW5lbCBTZXR1cCB0YWIuIE5vIHRva2VuIGlzIHN0b3JlZCBpbiBwbGFpbnRleHQuIgp9",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(cfg){
+  var cfgReady=fetch("data:application/json;base64,eyJub3RlIjoiQWRtaW4gcGFuZWwgY29uZmlndXJhdGlvbiBpcyBtYW5hZ2VkIGF1dG9tYXRpY2FsbHkgaW4gdGhlIGJhY2tncm91bmQuIE5vIG1hbnVhbCBzZXR1cCBpcyBuZWVkZWQgaW4gdGhlIHBhbmVsLiIsInYiOjF9",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(cfg){
     window.__HN_CFG=cfg;
     if(!cfg||!cfg.data){ $("admPass2").style.display=""; $("admPass2Lbl").style.display=""; $("admLockText").textContent="Pehli baar setup: naya admin password banayein. Yahi password har device par panel kholega."; }
-  }).catch(function(){});
+    return cfg;
+  }).catch(function(){ return null; });
   $("admUnlockBtn").addEventListener("click",async function(){
     var p=$("admPass").value, p2=$("admPass2").value, st=$("admLockStatus");
     if(p.length<6){st.textContent="Password kam se kam 6 characters ka rakhein.";return;}
-    var cfg=window.__HN_CFG;
+    var cfg=window.__HN_CFG||await cfgReady;
     if(!cfg||!cfg.data){
       if(p!==p2){st.textContent="Dono password ek jaise nahi hain. Dobara check karein.";return;}
       admPass=p; window.__HN_NEWPASS=true;
@@ -4208,15 +4202,6 @@ function initAdmin(){
     var f=this.files[0]; if(!f) return; var r=new FileReader();
     r.onload=function(){ $("admLogoPath").value=r.result; $("admLogoPrev").src=r.result; }; r.readAsDataURL(f);
   });
-  $("admSaveToken").addEventListener("click",async function(){
-    var tok=$("admToken").value.trim(), st=$("admTokenStatus");
-    if(!admPass){st.textContent="Pehle password se panel kholein.";return;}
-    if(!tok){st.textContent="Token khaali hai.";return;}
-    ghToken=tok;
-    var enc=await encryptText(admPass,JSON.stringify({token:tok}));
-    download("admin-config.json",JSON.stringify(enc,null,1));
-    st.textContent="✅ Token encrypt karke save ho gaya. Ek file download hui hai — admin-config.json — use site ke assets folder / GitHub repo me data:application/json;base64,ewogInYiOiAxLAogIm5vdGUiOiAiRW5jcnlwdGVkIEdpdEh1YiB0b2tlbiBjb25maWcgaXMgY3JlYXRlZCBmcm9tIHRoZSBBZG1pbiBQYW5lbCBTZXR1cCB0YWIuIE5vIHRva2VuIGlzIHN0b3JlZCBpbiBwbGFpbnRleHQuIgp9 par rakhein, taaki har device par sirf password se panel khul jaye. Token kahin plain text me save nahi hua.";
-  });
   $("admBackup").addEventListener("click",function(){ download("hirenovas-backup.json",JSON.stringify(readAdmin(),null,1)); });
   $("admRestore").addEventListener("change",function(){
     var f=this.files[0]; if(!f) return; var r=new FileReader();
@@ -4230,21 +4215,18 @@ function initAdmin(){
     applyContent(c);
     banner.classList.remove("show");
     if(ghToken){
-      st.textContent="Publishing… GitHub par live ho raha hai, 10–30 seconds lagein.";
+      st.textContent="Publishing… changes live ho rahe hain, 10–30 seconds lagein.";
       try{
         var b64=btoa(unescape(encodeURIComponent(JSON.stringify(c,null,1))));
         await ghPut(GH_FILE,b64,"Admin panel: update site content");
         banner.classList.add("show"); banner.textContent="✅ LIVE! Your changes are now live on hirenovas.com — "+new Date().toLocaleString("en-IN");
-        st.textContent="Publish complete. Site 1–2 minute me har jagah update dikhega (GitHub Pages / Netlify deploy).";
+        st.textContent="Publish complete. Site 1–2 minute me har jagah update dikhega.";
         $("admLastPub").textContent=new Date(c.lastPublished).toLocaleString("en-IN");
       }catch(e){ st.textContent="❌ "+e.message+" — Changes is device par preview me live hain, backup download karke rakh lein."; download("content.json",JSON.stringify(c,null,1));
-        if(e.status===401||e.status===403){ var adv=$("admAdvanced"); if(adv) adv.open=true; var stab=document.querySelector('[data-tab="setup"]'); if(stab) stab.click(); if(adv) adv.open=true; }
       }
     } else {
       download("content.json",JSON.stringify(c,null,1));
-      banner.classList.add("show"); banner.textContent="✅ LIVE on this device! Changes abhi site par dikh rahe hain.";
-      st.textContent="Changes is device par live preview me lag gaye, aur content.json download ho gaya.";
-      $("admLastPub").textContent=new Date(c.lastPublished).toLocaleString("en-IN");
+      st.textContent="⚠️ Changes is device par preview me lag gaye hain, lekin live publish nahi ho paya — backup file download ho gayi hai. Thodi der baad dobara Publish try karein.";
     }
     window.scrollTo({top:0,behavior:"smooth"});
   });
