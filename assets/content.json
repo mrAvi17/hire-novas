@@ -1,6 +1,6 @@
 {
  "contact": {
-  "owner": "Aryan",
+  "owner": "Avi",
   "phone": "+91 83940 14310",
   "phoneRaw": "+918394014310",
   "email": "Customersupport.hirenova@gmail.com",
@@ -20,7 +20,7 @@
  "showPhone": true,
  "seo": {
   "title": "Hire Novas — Manpower Services | Staff Hire",
-  "description": "Hire Novas — Manpower services across India. Hire verified Cook, Chef, nurse, doctor, guard, driver & more. Contact: +91 83940 14310."
+  "description": "Hire Novas — Manpower services across India. Hire verified Cook, Chef, nurse, doctor, guard, driver and helper staff for homes & businesses. Checked staff, quick joining and replacement support. Contact: +91 83940 14310."
  },
  "payment": {
   "demoNote": "Demo mode — no real money will be charged. This is only a demo of the payment and receipt flow.",
@@ -417,5 +417,5 @@
   ]
  },
  "logo": "assets/logo-clear.png",
- "lastPublished": "2026-12-04T19:31:36.213Z"
+ "lastPublished": "2026-12-04T19:44:18.440Z"
 }
