@@ -1,0 +1,208 @@
+{
+ "contact": {
+  "owner": "Aryan",
+  "phone": "+91 83940 14310",
+  "phoneRaw": "+918394014310",
+  "email": "Customersupport.hirenova@gmail.com",
+  "address": "B9, Pocket B, Sector 19, Noida, 201301, Uttar Pradesh, India",
+  "hours": "Monday to Saturday · 9:00 AM – 7:00 PM"
+ },
+ "hero": {
+  "pill": "Manpower Service Across India",
+  "title": "The Right Person<br /><span class=\"grad\">For Every Need</span> — Hire Novas",
+  "hindi": "Need staff for your home or business? Checked staff is here.",
+  "lead": "Cook, Chef, nurse, doctor, guard, driver or helper — for your home or your business, Hire Novas gives you <strong>checked and trusted staff</strong>, matched to your exact need."
+ },
+ "announcement": {
+  "on": false,
+  "text": ""
+ },
+ "showPhone": true,
+ "seo": {
+  "title": "Hire Novas — Manpower Services | Staff Hire",
+  "description": "Hire Novas — Manpower services across India. Hire verified Cook, Chef, nurse, doctor, guard, driver and helper staff for homes & businesses. Checked staff, quick joining and replacement support. Contact: +91 83940 14310."
+ },
+ "payment": {
+  "demoNote": "Demo mode — no real money will be charged. This is only a demo of the payment and receipt flow.",
+  "razorpayNote": "Razorpay gateway coming soon. When the client's own Razorpay account is approved, payments will open here. No key or UPI ID is stored on this page."
+ },
+ "gstNote": [
+  "All package prices mentioned above are exclusive of applicable GST.",
+  "GST will be charged at 18% where applicable under Indian tax laws.",
+  "The recruitment service fee is separate from the selected employee's salary.",
+  "Each package covers one staff placement requirement unless otherwise specified in a written quotation.",
+  "Replacement support is subject to the package-specific terms and conditions.",
+  "Corporate and bulk recruitment services are available at customised prices."
+ ],
+ "packages": [
+  {
+   "name": "Essential Placement",
+   "price": "₹4,999",
+   "tag": "",
+   "features": [
+    "One Staff Placement Requirement",
+    "Candidate Sourcing",
+    "Basic Candidate Screening",
+    "Interview Coordination",
+    "Joining Assistance",
+    "1 Free Replacement",
+    "7 Days Replacement Validity"
+   ]
+  },
+  {
+   "name": "Professional Placement",
+   "price": "₹6,999",
+   "tag": "MOST POPULAR",
+   "features": [
+    "One Staff Placement Requirement",
+    "Priority Candidate Sourcing",
+    "Detailed Candidate Screening",
+    "Interview Scheduling",
+    "Joining Assistance",
+    "2 Free Replacements",
+    "15 Days Replacement Validity",
+    "Priority Customer Support"
+   ]
+  },
+  {
+   "name": "Elite Placement",
+   "price": "₹9,999",
+   "tag": "PREMIUM",
+   "features": [
+    "One Staff Placement Requirement",
+    "Premium Candidate Sourcing",
+    "Detailed Candidate Screening",
+    "Priority Interview Coordination",
+    "Dedicated Recruitment Assistance",
+    "3 Free Replacements",
+    "30 Days Replacement Validity",
+    "Priority Joining Assistance",
+    "Dedicated Customer Support"
+   ]
+  },
+  {
+   "name": "Corporate & Bulk Recruitment",
+   "price": "Custom Quotation",
+   "tag": "",
+   "features": [
+    "Multiple Staff Recruitment",
+    "Bulk Candidate Sourcing",
+    "Dedicated Recruitment Coordinator",
+    "Candidate Screening",
+    "Interview Management",
+    "Joining Coordination",
+    "Custom Replacement Terms",
+    "Dedicated Business Support"
+   ]
+  }
+ ],
+ "services": [
+  {
+   "img": "assets/cook-home.jpg",
+   "alt": "Indian home cook working in a home kitchen",
+   "en": "Cook",
+   "hi": "Cook for home",
+   "desc": "Experienced cook for daily home cooking — fresh meals for the family, just the way you like. North Indian, South Indian — all types of food.",
+   "form": "Cook"
+  },
+  {
+   "img": "assets/chef.jpg",
+   "alt": "Indian chef cooking in a restaurant kitchen",
+   "en": "Chef",
+   "hi": "Chef for hotel and restaurant",
+   "desc": "Trained chef for hotel, restaurant and dhaba. North Indian, South Indian, Chinese — all types of food.",
+   "form": "Chef"
+  },
+  {
+   "img": "assets/waiter.jpg",
+   "alt": "Indian waiter in uniform holding a serving tray in a restaurant",
+   "en": "Waiter",
+   "hi": "For hotels, restaurants and parties",
+   "desc": "Trained waiter for hotel, restaurant, dhaba and parties. Fast and polite service of food and tables.",
+   "form": "Waiter"
+  },
+  {
+   "img": "assets/nurse.jpg",
+   "alt": "Indian nurse smiling in a hospital ward",
+   "en": "Nurse",
+   "hi": "For hospitals and home patients",
+   "desc": "Trained nurse staff for hospital, clinic and care of patients at home.",
+   "form": "Nurse"
+  },
+  {
+   "img": "assets/doctor.jpg",
+   "alt": "Indian doctor with a stethoscope",
+   "en": "Doctor",
+   "hi": "For clinics and hospitals",
+   "desc": "Qualified doctor for clinic, hospital and company. Visit duty or full-time duty.",
+   "form": "Doctor"
+  },
+  {
+   "img": "assets/care.jpg",
+   "alt": "Indian caregiver helping an elderly woman drink water at home",
+   "en": "Elderly & Patient Care",
+   "hi": "Care for old people and patients",
+   "desc": "A caretaker who looks after old people and patients at home with love and care.",
+   "form": "Elderly / Patient Care"
+  },
+  {
+   "img": "assets/guard.jpg",
+   "alt": "Indian security guard in uniform at a gate",
+   "en": "Security Guard",
+   "hi": "For society, office and factory",
+   "desc": "Experienced and fully checked security guard for society, office, factory and building.",
+   "form": "Security Guard"
+  },
+  {
+   "img": "assets/driver.jpg",
+   "alt": "Indian driver sitting in a car",
+   "en": "Driver",
+   "hi": "For family and office cars",
+   "desc": "Driver with a licence and good experience, for family, office and business cars.",
+   "form": "Driver"
+  },
+  {
+   "img": "assets/helper.jpg",
+   "alt": "Indian helpers working at a construction site",
+   "en": "Helper & Labour",
+   "hi": "For site and daily work",
+   "desc": "Strong helper team for building work, loading, shifting and daily work.",
+   "form": "Helper / Labour"
+  },
+  {
+   "img": "assets/cleaning.jpg",
+   "alt": "Indian housekeeping team cleaning a home",
+   "en": "Housekeeping & Cleaning",
+   "hi": "For home, office and hotel",
+   "desc": "Trained housekeeping staff for daily cleaning of home, office and hotel.",
+   "form": "Housekeeping / Cleaning"
+  },
+  {
+   "img": "assets/tech.jpg",
+   "alt": "Indian electrician repairing an electrical panel",
+   "en": "Technician",
+   "hi": "Electrician, plumber and repair work",
+   "desc": "Skilled technician for electrician, plumber, AC and repair work.",
+   "form": "Technician (Electrician / Plumber)"
+  },
+  {
+   "img": "assets/warehouse.jpg",
+   "alt": "Indian warehouse workers packing boxes",
+   "en": "Warehouse & Factory Staff",
+   "hi": "For godown and factory work",
+   "desc": "Big staff team for packing, loading and factory line work. Many people at one time also.",
+   "form": "Warehouse / Factory Staff"
+  },
+  {
+   "img": "assets/hero-team.jpg",
+   "alt": "Indian office professionals working at a desk",
+   "en": "Office Staff",
+   "hi": "For office work",
+   "desc": "Educated staff for office boy, peon, reception and data entry work.",
+   "form": "Office Staff"
+  }
+ ],
+ "policies": {},
+ "logo": "assets/logo-clear.png",
+ "lastPublished": ""
+}
