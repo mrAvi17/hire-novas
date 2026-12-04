@@ -4217,35 +4217,71 @@ function initAdmin(){
   /* Publish — changes Hire Novas Publisher (server) ko bheje jate hain.
      Server admin password verify karke content.json site par live karta
      hai. Green LIVE banner sirf tab dikhta hai jab server asal me
-     success bole (ok:true) — warna saaf warning, koi jhoota daava nahi. */
+     success bole (ok:true) — warna saaf warning, koi jhoota daava nahi.
+     Auto-retry: server kabhi-kabhi pehli try me fail/timeout ho jata hai,
+     isliye panel khud kul 3 baar try karta hai (2s, phir 4s gap ke saath).
+     Galat password / setup-na-hona jaise pakke errors par retry nahi hota —
+     unpar turant saaf warning dikhti hai. Har try 30s me timeout hoti hai
+     taaki panel atka na rahe. */
   $("admPublish").addEventListener("click",function(){
     var st=$("admPubStatus"), banner=$("admLiveBanner"), btn=$("admPublish");
     var c=readAdmin(); C=c; polCache=c.policies;
     applyContent(c);
     banner.classList.remove("show");
     if(!HN_SESSION_PW){ st.textContent="⚠️ Publish ke liye pehle panel band karke dobara password se kholein."; return; }
-    btn.disabled=true; btn.textContent="⏳ Publish ho raha hai…";
-    st.textContent="Publish ho raha hai — changes website par live ja rahe hain, thoda wait karein…";
-    fetch(HN_PUBLISH_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({password:HN_SESSION_PW,content:JSON.stringify(c,null,1)})})
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        btn.disabled=false; btn.textContent="🚀 Publish — Changes Live Karein";
-        if(j&&j.ok){
-          banner.classList.add("show");
-          st.textContent="✅ Publish ho gaya! Changes website par live hain. Site refresh karke check kar lein — kabhi-kabhi 1–2 minute lag sakte hain.";
-          window.scrollTo({top:0,behavior:"smooth"});
-        } else if(j&&j.error==="wrong password"){
-          st.textContent="⚠️ Live publish nahi ho paya: server wala password is panel ke password se match nahi kar raha. Ek baar server par wahi password set karna hoga jo yahan use karte hain — phir Publish dobara try karein.";
-        } else if(j&&j.error==="server not set up yet"){
-          st.textContent="⚠️ Live publish abhi setup nahi hua hai (server par password set nahi hai). Pehle ek baar server password set karna hoga, uske baad Publish ek click me kaam karega.";
-        } else {
-          st.textContent="⚠️ Live publish nahi ho paya"+(j&&j.error?": "+j.error:"")+". Thodi der baad dobara try karein. Tab tak ke liye Backup tab se content file download karke rakh sakte hain.";
-        }
-      })
-      .catch(function(){
-        btn.disabled=false; btn.textContent="🚀 Publish — Changes Live Karein";
-        st.textContent="⚠️ Live publish nahi ho paya — internet connection check karke dobara try karein. Changes is device par preview me lag gaye hain, khoye nahi hain.";
-      });
+    btn.disabled=true;
+    var MAX_TRIES=3;
+    var payload=JSON.stringify({password:HN_SESSION_PW,content:JSON.stringify(c,null,1)});
+    function finishOk(){
+      btn.disabled=false; btn.textContent="🚀 Publish — Changes Live Karein";
+      banner.classList.add("show");
+      st.textContent="✅ Publish ho gaya! Changes website par live hain. Site refresh karke check kar lein — kabhi-kabhi 1–2 minute lag sakte hain.";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function finishFail(msg){
+      btn.disabled=false; btn.textContent="🚀 Publish — Changes Live Karein";
+      st.textContent=msg;
+    }
+    function scheduleRetry(nextTry){
+      var waitMs=(nextTry===2)?2000:4000;
+      btn.textContent="⏳ Publish ho raha hai… (Try "+nextTry+"/"+MAX_TRIES+")";
+      st.textContent="Pehli try me nahi hua — panel khud dobara try kar raha hai (Try "+nextTry+"/"+MAX_TRIES+"), bas thoda wait karein…";
+      setTimeout(function(){ tryPublish(nextTry); },waitMs);
+    }
+    function tryPublish(attempt){
+      btn.textContent="⏳ Publish ho raha hai…"+(attempt>1?" (Try "+attempt+"/"+MAX_TRIES+")":"");
+      st.textContent=(attempt===1)
+        ? "Publish ho raha hai — changes website par live ja rahe hain, thoda wait karein…"
+        : "Dobara try ho raha hai (Try "+attempt+"/"+MAX_TRIES+") — changes live ja rahe hain, thoda wait karein…";
+      var ctrl=null, timer=null;
+      var fetchOpts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:payload};
+      if(window.AbortController){
+        try{ ctrl=new AbortController(); fetchOpts.signal=ctrl.signal; timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} },30000); }catch(e){}
+      }
+      fetch(HN_PUBLISH_URL,fetchOpts)
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if(timer) clearTimeout(timer);
+          if(j&&j.ok){ finishOk(); return; }
+          if(j&&j.error==="wrong password"){
+            finishFail("⚠️ Live publish nahi ho paya: server wala password is panel ke password se match nahi kar raha. Ek baar server par wahi password set karna hoga jo yahan use karte hain — phir Publish dobara try karein.");
+            return;
+          }
+          if(j&&j.error==="server not set up yet"){
+            finishFail("⚠️ Live publish abhi setup nahi hua hai (server par password set nahi hai). Pehle ek baar server password set karna hoga, uske baad Publish ek click me kaam karega.");
+            return;
+          }
+          var errMsg=(j&&j.error)?j.error:"";
+          if(attempt<MAX_TRIES){ scheduleRetry(attempt+1); }
+          else { finishFail("⚠️ Live publish nahi ho paya"+(errMsg?": "+errMsg:"")+". Panel ne 3 baar auto-try kiya, phir bhi nahi hua. Thodi der baad dobara Publish dabayein. Tab tak ke liye Backup tab se content file download karke rakh sakte hain."); }
+        })
+        .catch(function(){
+          if(timer) clearTimeout(timer);
+          if(attempt<MAX_TRIES){ scheduleRetry(attempt+1); }
+          else { finishFail("⚠️ Live publish nahi ho paya — panel ne 3 baar auto-try kiya. Internet connection check karke dobara Publish dabayein. Changes is device par preview me lag gaye hain, khoye nahi hain."); }
+        });
+    }
+    tryPublish(1);
   });
 }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){loadContent();initAdmin();});
