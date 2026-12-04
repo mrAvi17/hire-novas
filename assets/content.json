@@ -11,7 +11,7 @@
   "pill": "Manpower Service Across India",
   "title": "The Right Person<br /><span class=\"grad\">For Every Need</span> — Hire Novas",
   "hindi": "Need staff for your home or business? Checked staff is here.",
-  "lead": "Cook, Chef, nurse, doctor, guard, driver or helper — for your home or your business, Hire Novas gives you <strong>checked and trusted staff</strong>, matched to your exact need."
+  "lead": "Cook, Chef, nurse, doctor, guard, driver or helper — for your home or your business, Hire Novas gives you checked and trusted staff, matched to your exact need."
  },
  "announcement": {
   "on": false,
@@ -20,7 +20,7 @@
  "showPhone": true,
  "seo": {
   "title": "Hire Novas — Manpower Services | Staff Hire",
-  "description": "Hire Novas — Manpower services across India. Hire verified Cook, Chef, nurse, doctor, guard, driver and helper staff for homes & businesses. Checked staff, quick joining and replacement support. Contact: +91 83940 14310."
+  "description": "Hire Novas — Manpower services across India. Hire verified Cook, Chef, nurse, doctor, guard, driver and helper staff for homes & businesses. Checked staff, quick joining and replacement support. Contact: +91 83940 14310. [test]"
  },
  "payment": {
   "demoNote": "Demo mode — no real money will be charged. This is only a demo of the payment and receipt flow.",
@@ -99,7 +99,7 @@
  "services": [
   {
    "img": "assets/cook-home.jpg",
-   "alt": "Indian home cook working in a home kitchen",
+   "alt": "Cook staff",
    "en": "Cook",
    "hi": "Cook for home",
    "desc": "Experienced cook for daily home cooking — fresh meals for the family, just the way you like. North Indian, South Indian — all types of food.",
@@ -107,7 +107,7 @@
   },
   {
    "img": "assets/chef.jpg",
-   "alt": "Indian chef cooking in a restaurant kitchen",
+   "alt": "Chef staff",
    "en": "Chef",
    "hi": "Chef for hotel and restaurant",
    "desc": "Trained chef for hotel, restaurant and dhaba. North Indian, South Indian, Chinese — all types of food.",
@@ -115,7 +115,7 @@
   },
   {
    "img": "assets/waiter.jpg",
-   "alt": "Indian waiter in uniform holding a serving tray in a restaurant",
+   "alt": "Waiter staff",
    "en": "Waiter",
    "hi": "For hotels, restaurants and parties",
    "desc": "Trained waiter for hotel, restaurant, dhaba and parties. Fast and polite service of food and tables.",
@@ -123,7 +123,7 @@
   },
   {
    "img": "assets/nurse.jpg",
-   "alt": "Indian nurse smiling in a hospital ward",
+   "alt": "Nurse staff",
    "en": "Nurse",
    "hi": "For hospitals and home patients",
    "desc": "Trained nurse staff for hospital, clinic and care of patients at home.",
@@ -131,7 +131,7 @@
   },
   {
    "img": "assets/doctor.jpg",
-   "alt": "Indian doctor with a stethoscope",
+   "alt": "Doctor staff",
    "en": "Doctor",
    "hi": "For clinics and hospitals",
    "desc": "Qualified doctor for clinic, hospital and company. Visit duty or full-time duty.",
@@ -139,7 +139,7 @@
   },
   {
    "img": "assets/care.jpg",
-   "alt": "Indian caregiver helping an elderly woman drink water at home",
+   "alt": "Elderly & Patient Care staff",
    "en": "Elderly & Patient Care",
    "hi": "Care for old people and patients",
    "desc": "A caretaker who looks after old people and patients at home with love and care.",
@@ -147,7 +147,7 @@
   },
   {
    "img": "assets/guard.jpg",
-   "alt": "Indian security guard in uniform at a gate",
+   "alt": "Security Guard staff",
    "en": "Security Guard",
    "hi": "For society, office and factory",
    "desc": "Experienced and fully checked security guard for society, office, factory and building.",
@@ -155,7 +155,7 @@
   },
   {
    "img": "assets/driver.jpg",
-   "alt": "Indian driver sitting in a car",
+   "alt": "Driver staff",
    "en": "Driver",
    "hi": "For family and office cars",
    "desc": "Driver with a licence and good experience, for family, office and business cars.",
@@ -163,7 +163,7 @@
   },
   {
    "img": "assets/helper.jpg",
-   "alt": "Indian helpers working at a construction site",
+   "alt": "Helper & Labour staff",
    "en": "Helper & Labour",
    "hi": "For site and daily work",
    "desc": "Strong helper team for building work, loading, shifting and daily work.",
@@ -171,7 +171,7 @@
   },
   {
    "img": "assets/cleaning.jpg",
-   "alt": "Indian housekeeping team cleaning a home",
+   "alt": "Housekeeping & Cleaning staff",
    "en": "Housekeeping & Cleaning",
    "hi": "For home, office and hotel",
    "desc": "Trained housekeeping staff for daily cleaning of home, office and hotel.",
@@ -179,7 +179,7 @@
   },
   {
    "img": "assets/tech.jpg",
-   "alt": "Indian electrician repairing an electrical panel",
+   "alt": "Technician staff",
    "en": "Technician",
    "hi": "Electrician, plumber and repair work",
    "desc": "Skilled technician for electrician, plumber, AC and repair work.",
@@ -187,7 +187,7 @@
   },
   {
    "img": "assets/warehouse.jpg",
-   "alt": "Indian warehouse workers packing boxes",
+   "alt": "Warehouse & Factory Staff staff",
    "en": "Warehouse & Factory Staff",
    "hi": "For godown and factory work",
    "desc": "Big staff team for packing, loading and factory line work. Many people at one time also.",
@@ -195,14 +195,227 @@
   },
   {
    "img": "assets/hero-team.jpg",
-   "alt": "Indian office professionals working at a desk",
+   "alt": "Office Staff staff",
    "en": "Office Staff",
    "hi": "For office work",
    "desc": "Educated staff for office boy, peon, reception and data entry work.",
    "form": "Office Staff"
   }
  ],
- "policies": {},
+ "policies": {
+  "terms": [
+   {
+    "h": "1. About Hire Novas",
+    "p": "Hire Novas is a manpower recruitment and staff placement service provider operating in India. We help employers, businesses, households, hospitals, offices and other organisations find suitable staff according to their requirements.\nOur services include recruitment and placement assistance for:\nCook and Domestic Helpers\n                Nurse, Healthcare and Caregiving Staff\n                Driver and Security Guard\n                Office and Housekeeping Staff\n                Chef, Waiter and Hotel Staff\n                Factory, Warehouse and General Helpers\n                Other professional and non-professional manpower categories\nHire Novas charges employers for recruitment, staff matching, placement and related support services."
+   },
+   {
+    "h": "2. Acceptance of Terms",
+    "p": "By accessing our website, submitting an enquiry, purchasing a service package or making an online payment, you agree to these Terms & Conditions, our Privacy Policy and our Refund & Cancellation Policy.\nIf you do not agree with these terms, please do not purchase or use our services."
+   },
+   {
+    "h": "3. Nature of Services",
+    "p": "Hire Novas provides recruitment, candidate sourcing, staff matching, placement coordination and related support services.\nOur general process is:\nThe employer submits a staffing requirement.\n                Hire Novas discusses the job requirements and applicable service charges.\n                The employer selects and confirms a suitable service package.\n                The employer makes payment through an authorised payment method.\n                Hire Novas initiates the recruitment and candidate-matching process.\n                Suitable candidate profiles are shared with the employer.\n                The employer interviews or evaluates the candidate.\n                Upon mutual acceptance, the candidate may join the employer.\n                Replacement and post-placement support are provided according to the purchased package.\nThe exact service scope and delivery timeline will be communicated before payment."
+   },
+   {
+    "h": "4. Service Charges and Pricing",
+    "p": "Hire Novas charges employers for recruitment and placement services.\n                Service charges are separate from the employee's salary.\n                The applicable package, service fee and inclusions will be communicated before payment.\n                All prices will be displayed or communicated in Indian Rupees (INR).\n                Applicable GST and other statutory taxes will be charged where required by law.\n                No undisclosed service charges will be imposed.\n                Customers should pay only the amount confirmed by Hire Novas through an authorised payment channel.\nA payment receipt or invoice will be provided for successful transactions, subject to applicable tax and invoicing requirements."
+   },
+   {
+    "h": "5. Payment Terms",
+    "p": "Payments may be made using the online payment methods made available through our authorised payment gateway, including UPI, debit cards, credit cards and net banking, where enabled.\nThe customer must verify the service name and payable amount before payment.\n                Payment must be made only for services offered by Hire Novas.\n                A successful payment does not automatically guarantee immediate staff joining.\n                Recruitment and placement activities begin according to the agreed service timeline.\n                Payment confirmation and invoice details may be sent to the registered email address or mobile number.\n                Any failed, duplicate or incorrect transaction should be reported to customer support.\nHire Novas does not collect or store customers' card PINs, CVV numbers, UPI PINs or other payment credentials."
+   },
+   {
+    "h": "6. Employer Responsibilities",
+    "p": "Employers agree to:\nProvide accurate staffing requirements and job descriptions.\n                Communicate salary, working hours, workplace location and responsibilities clearly.\n                Provide a safe and respectful working environment.\n                Treat staff fairly and without discrimination.\n                Pay the employee's salary directly and on time, unless a different arrangement is expressly agreed in writing.\n                Follow applicable labour, employment and workplace safety laws.\n                Avoid assigning unlawful or undisclosed duties.\n                Inform Hire Novas promptly about any issue affecting placement or replacement eligibility."
+   },
+   {
+    "h": "7. Candidate Verification",
+    "p": "Hire Novas may conduct identity, document, reference and background checks depending on the position and available information.\nVerification may include identity document review, address information, work experience and references.\nHowever:\nVerification is limited to the checks actually performed.\n                No verification process can guarantee a person's future behaviour or performance.\n                Employers should independently verify important qualifications, licences and professional registrations.\n                Employers remain responsible for final interviews, selection and employment decisions."
+   },
+   {
+    "h": "8. Recruitment and Placement Disclaimer",
+    "p": "Hire Novas makes reasonable efforts to identify suitable candidates based on the employer's requirements.\nHowever, we do not guarantee:\nSelection of a particular candidate.\n                A particular joining date unless expressly agreed.\n                A fixed number of candidates.\n                Employee performance or continued employment.\n                Any specific business outcome or result.\nFinal employment terms are agreed between the employer and the selected worker."
+   },
+   {
+    "h": "9. Replacement Support",
+    "p": "Replacement support is provided according to the selected monthly or yearly package.\nThe applicable replacement duration, number of replacements and eligibility conditions will be communicated to the employer before payment.\nReplacement may be subject to:\nAvailability of suitable candidates.\n                Employer cooperation.\n                Compliance with agreed workplace conditions.\n                Timely reporting of replacement requests.\n                The specific terms of the purchased package.\nNo replacement benefit shall be treated as unlimited unless expressly agreed in writing."
+   },
+   {
+    "h": "10. Cancellation and Refunds",
+    "p": "All cancellation and refund requests are governed by the Refund & Cancellation Policy published on our website.\nCustomers are encouraged to read the policy before completing a payment.\nWhere Hire Novas is unable to provide the agreed service within the agreed period, the customer may request a refund according to the published policy."
+   },
+   {
+    "h": "11. Prohibited Activities",
+    "p": "Customers must not:\nProvide fraudulent or misleading information.\n                Use our services for unlawful recruitment or employment.\n                Engage in discrimination, exploitation or harassment.\n                Misuse candidate documents or personal information.\n                Use our website for fraudulent transactions.\n                Attempt unauthorised access to our website or systems.\nHire Novas may suspend services in case of suspected misuse or unlawful activity."
+   },
+   {
+    "h": "12. Intellectual Property",
+    "p": "All website content, logos, branding, text, graphics, design and other intellectual property belong to Hire Novas or their respective authorised owners.\nUnauthorised reproduction, copying or commercial distribution is prohibited."
+   },
+   {
+    "h": "13. Limitation of Liability",
+    "p": "To the extent permitted by applicable law, Hire Novas shall not be responsible for indirect or consequential losses arising from independent acts of employers or workers, inaccurate information supplied by users, or circumstances beyond our reasonable control.\nNothing in these terms excludes liability that cannot legally be excluded under applicable Indian law."
+   },
+   {
+    "h": "14. Privacy and Personal Information",
+    "p": "Personal information collected from employers and candidates will be handled in accordance with our Privacy Policy.\nRelevant information may be shared with suitable employers or candidates for recruitment, placement, verification and related service purposes, subject to applicable law and appropriate consent."
+   },
+   {
+    "h": "15. Changes to Terms",
+    "p": "Hire Novas may update these Terms & Conditions when required due to operational, business or legal changes.\nThe updated version will be published on this page with its revised effective date."
+   },
+   {
+    "h": "16. Governing Law",
+    "p": "These Terms & Conditions shall be governed by the applicable laws of India. Disputes shall be subject to the jurisdiction of competent courts in Noida, Uttar Pradesh, subject to applicable statutory rights and legal requirements."
+   },
+   {
+    "h": "17. Contact Information",
+    "p": "Business / Brand Name: Hire Novas\n              Phone / WhatsApp: +91 83940 14310\n              Email: Customersupport.hirenova@gmail.com\n              Business Address: B9, Pocket B, Sector 19, Noida, 201301, Uttar Pradesh, India\n              Website: https://hirenovas.com/\n              Customer Support Hours: Monday to Saturday, 9:00 AM to 7:00 PM.\nFor service-related questions, payments, complaints or assistance, please contact our support team.\nBy using our website or purchasing our services, you acknowledge that you have read and agreed to these Terms & Conditions."
+   }
+  ],
+  "refund": [
+   {
+    "h": "1. Overview",
+    "p": "Hire Novas provides manpower recruitment and staff placement services to employers and businesses. This policy explains the conditions for cancellations, refunds and replacement assistance."
+   },
+   {
+    "h": "2. Service Charges",
+    "p": "Payments made to Hire Novas are recruitment and placement service charges. These charges include candidate sourcing, screening, interview coordination, joining assistance and package-specific replacement support. The employee's salary is separate from our service charges and is not included in the package price."
+   },
+   {
+    "h": "3. Cancellation Before Service Commencement",
+    "p": "Customers may request cancellation before recruitment activities begin. Eligible refunds will be assessed based on the service agreement and the work already performed."
+   },
+   {
+    "h": "4. Staff Not Provided",
+    "p": "If Hire Novas cannot provide a suitable candidate within the mutually agreed service period and cannot offer a suitable alternative, the customer may request an applicable refund for the undelivered service."
+   },
+   {
+    "h": "5. Replacement Policy",
+    "p": "Essential Placement: 1 Free Replacement, 7 Days Validity.\n                Professional Placement: 2 Free Replacements, 15 Days Validity.\n                Elite Placement: 3 Free Replacements, 30 Days Validity.\nReplacement validity starts from the employee's joining date. Replacement support is subject to candidate availability, employer cooperation and compliance with the agreed employment conditions."
+   },
+   {
+    "h": "6. Refund After Service Commencement",
+    "p": "Where services have already commenced, any refund will be assessed based on the services already delivered and the remaining undelivered portion of the service."
+   },
+   {
+    "h": "7. Monthly and Yearly Services",
+    "p": "For any separately agreed monthly or yearly recruitment service, cancellation and refund eligibility will be assessed based on service usage and the written package agreement."
+   },
+   {
+    "h": "8. Duplicate Payments",
+    "p": "Duplicate or excess payments will be refunded after successful transaction verification."
+   },
+   {
+    "h": "9. Non-Refundable Situations",
+    "p": "Subject to applicable consumer rights, refunds may generally not be available for fully delivered services or service periods already used. No exclusion in this policy overrides mandatory legal refund rights."
+   },
+   {
+    "h": "10. Refund Request Process",
+    "p": "To request a refund, please share the following details with our support team:\nFull Name\n                Registered Mobile Number\n                Email Address\n                Package Purchased\n                Transaction ID\n                Payment Receipt\n                Reason for Refund"
+   },
+   {
+    "h": "11. Refund Processing",
+    "p": "Approved refunds are generally initiated within 7–10 working days and are normally sent to the original payment method. Bank and payment gateway processing times may vary. This operational target does not override any shorter statutory refund deadline."
+   },
+   {
+    "h": "12. Contact Information",
+    "p": "Business Name: Hire NovasPhone: +91 83940 14310Email: Customersupport.hirenova@gmail.comAddress: B9, Pocket B, Sector 19, Noida, 201301, Uttar Pradesh, IndiaWebsite: https://hirenovas.com/Support Hours: Monday to Saturday, 9:00 AM to 7:00 PM."
+   }
+  ],
+  "privacy": [
+   {
+    "h": "1. Introduction",
+    "p": "Hire Novas respects the privacy of website visitors, employers and customers. This policy explains how we collect, use, share and protect personal information when you use our website and services."
+   },
+   {
+    "h": "2. Information We Collect",
+    "p": "Employer Information:\nName\n                Mobile Number\n                Email Address\n                Company Name\n                Business Address\n                Staffing Requirements\nCandidate Information:\nName\n                Contact Details\n                Resume\n                Work Experience\n                Skills\n                Qualifications\n                Relevant Verification Documents\nPayment Information:\nTransaction ID\n                Payment Amount\n                Payment Status\n                Payment Date\n                Invoice Details\nTechnical Information:\nIP Address\n                Browser Information\n                Device Information\n                Website Usage Data\n                Cookies"
+   },
+   {
+    "h": "3. How We Use Information",
+    "p": "We use the information we collect to:\nRespond to enquiries\n                Provide recruitment services\n                Connect employers with candidates\n                Coordinate interviews\n                Verify relevant documents\n                Process payments\n                Generate invoices\n                Provide customer support\n                Handle replacement and refund requests\n                Improve website functionality\n                Comply with legal requirements"
+   },
+   {
+    "h": "4. Information Sharing",
+    "p": "We do not sell personal information to third parties. Information may be shared with:\nRelevant employers and candidates for recruitment\n                Authorised payment gateways\n                Website hosting and technical providers\n                Verification service providers\n                Government authorities when legally required"
+   },
+   {
+    "h": "5. Payment Security",
+    "p": "Online payments may be processed through authorised payment gateways such as Cashfree or Razorpay. We do not intend to store card CVV numbers, UPI PINs or card PINs."
+   },
+   {
+    "h": "6. Data Security",
+    "p": "We use reasonable technical and organisational measures to protect personal information. However, no online system can be guaranteed to be completely secure."
+   },
+   {
+    "h": "7. Data Retention",
+    "p": "We retain personal information only as long as necessary for service delivery, business records, dispute resolution and applicable legal obligations."
+   },
+   {
+    "h": "8. Cookies",
+    "p": "Our website may use cookies to improve functionality, remember preferences and analyse website performance. Users may manage cookies through their browser settings."
+   },
+   {
+    "h": "9. User Rights",
+    "p": "Subject to applicable law, users may request access, correction or deletion of their personal information and exercise other applicable privacy rights."
+   },
+   {
+    "h": "10. Children",
+    "p": "Our recruitment services are intended for adults. We do not knowingly collect children's personal information."
+   },
+   {
+    "h": "11. Third-Party Websites",
+    "p": "We are not responsible for the privacy policies of external websites linked from our website."
+   },
+   {
+    "h": "12. Policy Updates",
+    "p": "We may update this Privacy Policy from time to time. Changes will be published on this page."
+   },
+   {
+    "h": "13. Contact Information",
+    "p": "Business Name: Hire NovasEmail: Customersupport.hirenova@gmail.comPhone: +91 83940 14310Address: B9, Pocket B, Sector 19, Noida, 201301, Uttar Pradesh, IndiaWebsite: https://hirenovas.com/"
+   },
+   {
+    "h": "14. Applicable Law",
+    "p": "This Privacy Policy is governed by applicable Indian data protection and privacy laws, including the Digital Personal Data Protection Act, 2023."
+   }
+  ],
+  "replacement": [
+   {
+    "h": "1. Purpose",
+    "p": "Hire Novas provides replacement assistance to eligible employers according to the recruitment package purchased."
+   },
+   {
+    "h": "2. Package-Wise Replacement Benefits",
+    "p": "Essential Placement – ₹4,999: 1 Free Replacement, 7 Days Validity.\n                Professional Placement – ₹6,999: 2 Free Replacements, 15 Days Validity.\n                Elite Placement – ₹9,999: 3 Free Replacements, 30 Days Validity.\n                Corporate Recruitment: Replacement terms as specified in the written quotation."
+   },
+   {
+    "h": "3. Validity Period",
+    "p": "The replacement validity period begins from the employee's actual joining date."
+   },
+   {
+    "h": "4. Eligibility",
+    "p": "Replacement assistance may be requested where:\nThe candidate leaves the assignment.\n                The candidate is unsuitable for the agreed role.\n                The candidate cannot continue the agreed assignment."
+   },
+   {
+    "h": "5. Conditions",
+    "p": "The employer must report the issue within the package validity period.\n                The original job responsibilities and salary terms must be maintained.\n                A safe and respectful working environment must be provided.\n                Replacement is subject to candidate availability.\n                Unused replacements cannot be converted into cash."
+   },
+   {
+    "h": "6. Exclusions",
+    "p": "Replacement assistance may not apply where the employer changes job requirements, salary, location or working conditions without agreement, or creates unsafe or unlawful employment conditions."
+   },
+   {
+    "h": "7. Replacement Assistance",
+    "p": "Hire Novas will make reasonable efforts to identify and coordinate a suitable replacement. If the agreed replacement support cannot be provided, the applicable refund provisions will apply."
+   },
+   {
+    "h": "8. Contact Information",
+    "p": "Phone: +91 83940 14310Email: Customersupport.hirenova@gmail.comWebsite: https://hirenovas.com/"
+   }
+  ]
+ },
  "logo": "assets/logo-clear.png",
- "lastPublished": ""
+ "lastPublished": "2026-12-04T19:05:47.645Z"
 }
