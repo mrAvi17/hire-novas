@@ -2885,10 +2885,6 @@ function hnImg(p){
         window.scrollTo({top:0, behavior:"auto"});
         refreshReveals();
         armRevealFallback();
-        /* Payment page khulte hi selected package ki taaza price
-           (card se parse karke) amount me bhar do — jab tak customer
-           ne amount khud haath se na badla ho. */
-        if (name === "payment" && typeof refreshPayPkgAmount === "function") refreshPayPkgAmount();
       }
       function route(){ showPage(currentPage(), pendingScroll); pendingScroll = null; }
       var pendingScroll = null;
@@ -3183,38 +3179,16 @@ function hnImg(p){
         el.addEventListener("input", syncSummary); el.addEventListener("change", syncSummary);
       });
 
-      /* ============ Package select → Amount auto-fill ============
-         Price hamesha package card par dikh rahi price se parse hoti
-         hai (card ke .price text se sirf digits nikale jate hain),
-         taaki admin panel se price badle to payment amount bhi wahi
-         aaye. Corporate / Custom ki koi fixed price nahi hai — unke
-         liye amount khaali rehta hai, customer khud bharta hai. */
-      var payAmtManual = false;
-      pAmount.addEventListener("input", function(){ payAmtManual = true; });
-      function pkgCardPrice(name){
-        var found = null;
-        document.querySelectorAll(".pkg-grid .pkg").forEach(function(card){
-          var h = card.querySelector("h3");
-          if (!h || h.textContent.trim() !== name) return;
-          var pr = card.querySelector(".price");
-          if (!pr) return;
-          var digits = pr.textContent.replace(/[^0-9]/g, "");
-          if (digits) found = parseInt(digits, 10);
-        });
-        return found;
-      }
-      function autofillPkgAmount(){
-        var amt = pkgCardPrice(pPackage.value);
-        pAmount.value = (amt != null) ? amt : "";
-        syncSummary();
-      }
-      function refreshPayPkgAmount(){
-        if (!payAmtManual) autofillPkgAmount();
-      }
-      pPackage.addEventListener("change", function(){ payAmtManual = false; autofillPkgAmount(); });
+      /* ============ Amount — hamesha customer khud bharta hai ============
+         Amount kabhi auto-fill nahi hota: na payment page khulne par,
+         na "Choose & Pay" se, na package dropdown badalne par.
+         Dropdown sirf package ka naam badalta hai (summary upar wale
+         listeners se sync ho jata hai); customer ka type kiya amount
+         waise ka waisa rehta hai. */
 
       /* Package card ka "Choose & Pay" button — payment page khulte hi
-         wahi package selected aur usi ki price bhari hui milegi.
+         wahi package selected milega; amount khaali rahega, customer
+         khud bharega.
          (Carousel drag ke baad wala galti-click guard grid par capture
          phase me click ko pehle hi rok deta hai, isliye drag par ye
          handler nahi chalega.) */
@@ -3228,10 +3202,9 @@ function hnImg(p){
         for (var i = 0; i < pPackage.options.length; i++){
           if (pPackage.options[i].text === name){ pPackage.selectedIndex = i; break; }
         }
-        payAmtManual = false;
-        autofillPkgAmount();
+        syncSummary();
       });
-      autofillPkgAmount();
+      syncSummary();
       var panels = { "UPI":"panel-upi", "Google Pay":"panel-upi", "PhonePe":"panel-upi", "Paytm":"panel-upi", "Card":"panel-card", "Net Banking":"panel-bank" };
       var appNames = { "UPI":"any UPI app", "Google Pay":"Google Pay", "PhonePe":"PhonePe", "Paytm":"Paytm" };
       document.querySelectorAll('input[name="pmethod"]').forEach(function(r){
@@ -3486,7 +3459,6 @@ function hnImg(p){
       document.getElementById("newPayBtn").addEventListener("click", function(){
         document.getElementById("payForm").reset();
         syncSummary();
-        payAmtManual = false; autofillPkgAmount();
         var checked = document.querySelector('input[name="pmethod"]:checked');
         if (checked) checked.dispatchEvent(new Event("change"));
         document.getElementById("receiptCard").classList.remove("show");
