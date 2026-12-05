@@ -3187,8 +3187,14 @@ function hnImg(p){
          waise ka waisa rehta hai. */
 
       /* Package card ka "Choose & Pay" button — payment page khulte hi
-         wahi package selected milega; amount khaali rahega, customer
-         khud bharega.
+         wahi package selected milega; amount HAR BAAR khaali milega,
+         customer khud bharega. Isi liye yahan pAmount saaf kiya jata
+         hai: agar customer ne pehle koi amount type kiya tha aur phir
+         wapas jaakar dusre package ka "Choose & Pay" dabaye, to purana
+         amount nahi rehna chahiye — Total aur Pay Now ₹0 dikhne chahiye.
+         (Payment page ke ANDAR package dropdown badalne par amount
+         saaf NAHI hota — wahan sirf syncSummary chalta hai, type kiya
+         amount waise hi rehta hai.)
          (Carousel drag ke baad wala galti-click guard grid par capture
          phase me click ko pehle hi rok deta hai, isliye drag par ye
          handler nahi chalega.) */
@@ -3202,6 +3208,7 @@ function hnImg(p){
         for (var i = 0; i < pPackage.options.length; i++){
           if (pPackage.options[i].text === name){ pPackage.selectedIndex = i; break; }
         }
+        pAmount.value = "";
         syncSummary();
       });
       syncSummary();
