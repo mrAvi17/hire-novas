@@ -906,7 +906,7 @@ function hnImg(p){
                     <li><span class="tick">✓</span> 1 Free Replacement</li>
                     <li><span class="tick">✓</span> 7 Days Replacement Validity</li>
                   </ul>
-                  <a class="btn btn-ghost" href="#/contact">Talk to Us</a>
+                  <a class="btn btn-ghost" href="#/payment" data-pkgpay>Choose &amp; Pay</a>
                 </div>
                 <div class="pkg featured">
                   <span class="tag">MOST POPULAR</span>
@@ -922,7 +922,7 @@ function hnImg(p){
                     <li><span class="tick">✓</span> 15 Days Replacement Validity</li>
                     <li><span class="tick">✓</span> Priority Customer Support</li>
                   </ul>
-                  <a class="btn btn-teal" href="#/contact">Talk to Us</a>
+                  <a class="btn btn-teal" href="#/payment" data-pkgpay>Choose &amp; Pay</a>
                 </div>
                 <div class="pkg">
                   <span class="tag navy">PREMIUM</span>
@@ -939,7 +939,7 @@ function hnImg(p){
                     <li><span class="tick">✓</span> Priority Joining Assistance</li>
                     <li><span class="tick">✓</span> Dedicated Customer Support</li>
                   </ul>
-                  <a class="btn btn-ghost" href="#/contact">Talk to Us</a>
+                  <a class="btn btn-ghost" href="#/payment" data-pkgpay>Choose &amp; Pay</a>
                 </div>
                 <div class="pkg">
                   <h3>Corporate &amp; Bulk Recruitment</h3>
@@ -2127,13 +2127,15 @@ function hnImg(p){
                     <div>
                       <label for="pPackage">Package</label>
                       <select id="pPackage">
-                        <option>Monthly Package</option>
-                        <option>Yearly Package</option>
+                        <option>Essential Placement</option>
+                        <option>Professional Placement</option>
+                        <option>Elite Placement</option>
+                        <option>Corporate &amp; Bulk Recruitment</option>
                         <option>Custom / One-Time</option>
                       </select>
                     </div>
                     <div class="full">
-                      <label for="pAmount">Amount (₹) * <span style="color:var(--ink-soft);font-weight:500">(fill the amount decided with our team)</span></label>
+                      <label for="pAmount">Amount (₹) * <span style="color:var(--ink-soft);font-weight:500">(fill the amount decided with our team · GST extra, as applicable)</span></label>
                       <input id="pAmount" type="number" min="1" inputmode="numeric" placeholder="e.g. 5000" required />
                     </div>
                   </div>
@@ -2209,7 +2211,7 @@ function hnImg(p){
                 <aside class="summary-card reveal">
                   <h3>Payment Summary</h3>
                   <div class="sum-row"><span>Service</span><b id="sumService">—</b></div>
-                  <div class="sum-row"><span>Package</span><b id="sumPackage">Monthly Package</b></div>
+                  <div class="sum-row"><span>Package</span><b id="sumPackage">Essential Placement</b></div>
                   <div class="sum-row"><span>Name</span><b id="sumName">—</b></div>
                   <div class="sum-row"><span>Payment Method</span><b id="sumMethod">UPI</b></div>
                   <div class="sum-total"><span>Total</span><span class="amt" id="sumAmount">₹0</span></div>
@@ -2426,7 +2428,7 @@ function hnImg(p){
                     <li><span class="tick">✓</span> 1 Free Replacement</li>
                     <li><span class="tick">✓</span> 7 Days Replacement Validity</li>
                   </ul>
-                  <a class="btn btn-ghost" href="#/contact">Talk to Us</a>
+                  <a class="btn btn-ghost" href="#/payment" data-pkgpay>Choose &amp; Pay</a>
                 </div>
                 <div class="pkg featured">
                   <span class="tag">MOST POPULAR</span>
@@ -2442,7 +2444,7 @@ function hnImg(p){
                     <li><span class="tick">✓</span> 15 Days Replacement Validity</li>
                     <li><span class="tick">✓</span> Priority Customer Support</li>
                   </ul>
-                  <a class="btn btn-teal" href="#/contact">Talk to Us</a>
+                  <a class="btn btn-teal" href="#/payment" data-pkgpay>Choose &amp; Pay</a>
                 </div>
                 <div class="pkg">
                   <span class="tag navy">PREMIUM</span>
@@ -2459,7 +2461,7 @@ function hnImg(p){
                     <li><span class="tick">✓</span> Priority Joining Assistance</li>
                     <li><span class="tick">✓</span> Dedicated Customer Support</li>
                   </ul>
-                  <a class="btn btn-ghost" href="#/contact">Talk to Us</a>
+                  <a class="btn btn-ghost" href="#/payment" data-pkgpay>Choose &amp; Pay</a>
                 </div>
                 <div class="pkg">
                   <h3>Corporate &amp; Bulk Recruitment</h3>
@@ -2883,6 +2885,10 @@ function hnImg(p){
         window.scrollTo({top:0, behavior:"auto"});
         refreshReveals();
         armRevealFallback();
+        /* Payment page khulte hi selected package ki taaza price
+           (card se parse karke) amount me bhar do — jab tak customer
+           ne amount khud haath se na badla ho. */
+        if (name === "payment" && typeof refreshPayPkgAmount === "function") refreshPayPkgAmount();
       }
       function route(){ showPage(currentPage(), pendingScroll); pendingScroll = null; }
       var pendingScroll = null;
@@ -3176,6 +3182,56 @@ function hnImg(p){
       [pName, pService, pPackage, pAmount].forEach(function(el){
         el.addEventListener("input", syncSummary); el.addEventListener("change", syncSummary);
       });
+
+      /* ============ Package select → Amount auto-fill ============
+         Price hamesha package card par dikh rahi price se parse hoti
+         hai (card ke .price text se sirf digits nikale jate hain),
+         taaki admin panel se price badle to payment amount bhi wahi
+         aaye. Corporate / Custom ki koi fixed price nahi hai — unke
+         liye amount khaali rehta hai, customer khud bharta hai. */
+      var payAmtManual = false;
+      pAmount.addEventListener("input", function(){ payAmtManual = true; });
+      function pkgCardPrice(name){
+        var found = null;
+        document.querySelectorAll(".pkg-grid .pkg").forEach(function(card){
+          var h = card.querySelector("h3");
+          if (!h || h.textContent.trim() !== name) return;
+          var pr = card.querySelector(".price");
+          if (!pr) return;
+          var digits = pr.textContent.replace(/[^0-9]/g, "");
+          if (digits) found = parseInt(digits, 10);
+        });
+        return found;
+      }
+      function autofillPkgAmount(){
+        var amt = pkgCardPrice(pPackage.value);
+        pAmount.value = (amt != null) ? amt : "";
+        syncSummary();
+      }
+      function refreshPayPkgAmount(){
+        if (!payAmtManual) autofillPkgAmount();
+      }
+      pPackage.addEventListener("change", function(){ payAmtManual = false; autofillPkgAmount(); });
+
+      /* Package card ka "Choose & Pay" button — payment page khulte hi
+         wahi package selected aur usi ki price bhari hui milegi.
+         (Carousel drag ke baad wala galti-click guard grid par capture
+         phase me click ko pehle hi rok deta hai, isliye drag par ye
+         handler nahi chalega.) */
+      document.addEventListener("click", function(e){
+        var b = e.target.closest ? e.target.closest("[data-pkgpay]") : null;
+        if (!b) return;
+        var card = b.closest ? b.closest(".pkg") : null;
+        var h = card ? card.querySelector("h3") : null;
+        var name = h ? h.textContent.trim() : "";
+        if (!name) return;
+        for (var i = 0; i < pPackage.options.length; i++){
+          if (pPackage.options[i].text === name){ pPackage.selectedIndex = i; break; }
+        }
+        payAmtManual = false;
+        autofillPkgAmount();
+      });
+      autofillPkgAmount();
       var panels = { "UPI":"panel-upi", "Google Pay":"panel-upi", "PhonePe":"panel-upi", "Paytm":"panel-upi", "Card":"panel-card", "Net Banking":"panel-bank" };
       var appNames = { "UPI":"any UPI app", "Google Pay":"Google Pay", "PhonePe":"PhonePe", "Paytm":"Paytm" };
       document.querySelectorAll('input[name="pmethod"]').forEach(function(r){
@@ -3430,6 +3486,7 @@ function hnImg(p){
       document.getElementById("newPayBtn").addEventListener("click", function(){
         document.getElementById("payForm").reset();
         syncSummary();
+        payAmtManual = false; autofillPkgAmount();
         var checked = document.querySelector('input[name="pmethod"]:checked');
         if (checked) checked.dispatchEvent(new Event("change"));
         document.getElementById("receiptCard").classList.remove("show");
