@@ -2597,11 +2597,9 @@ function hnImg(p){
   <div id="admLock">
    <div class="admin-card">
     <h2>🔐 Admin Panel — Hire Novas</h2>
-    <p id="admLockText">Apna admin password daalein. Pehli baar hai to is device ke liye naya password bana lein.</p>
+    <p id="admLockText">Apna admin password daalein.</p>
     <label for="admPass">Admin Password</label>
     <input id="admPass" type="password" placeholder="Password" autocomplete="current-password" />
-    <label for="admPass2" id="admPass2Lbl" style="display:none">Password dobara daalein (pehli baar setup)</label>
-    <input id="admPass2" type="password" placeholder="Confirm password" style="display:none" />
     <button class="btn btn-primary" id="admUnlockBtn" type="button" style="width:100%;justify-content:center">Open Admin Panel →</button>
     <p class="adm-status" id="admLockStatus"></p>
    </div>
@@ -2691,6 +2689,7 @@ function hnImg(p){
     <button class="btn btn-primary" id="admPublish" type="button" style="width:100%;justify-content:center;font-size:19px;min-height:58px">🚀 Publish — Changes Live Karein</button>
     <p class="adm-status" id="admPubStatus"></p>
     <button class="btn btn-ghost" id="admViewSite" type="button" style="width:100%;justify-content:center;margin-top:8px">View Website →</button>
+    <button class="btn btn-ghost" id="admLogoutBtn" type="button" style="width:100%;justify-content:center;margin-top:8px">Logout / Password dobara daalein</button>
    </div>
   </div>
  </div>
@@ -4100,41 +4099,31 @@ function loadContent(){
   }).catch(function(){ C={policies:scrapePolicies()}; });
 }
 /* ---------- admin password gate ----------
-   Password ka salted hash is browser me rehta hai (local unlock ke liye).
-   Publish ek secure server step (Hire Novas Publisher) se hota hai:
-   panel sirf password + content bhejta hai, server password check karke
-   site update karta hai. Koi GitHub token ya access credential panel me,
-   kisi file me, ya browser storage me NAHI rakha jata. */
-var HN_AUTH_KEY="hn_admin_auth_v1";
+   Password sirf server (Hire Novas Publisher) se verify hota hai —
+   panel koi local password set ya store NAHI karta. Password ka
+   source of truth sirf server hai. Login par publisher endpoint
+   par POST action=verify&password=<entered> bheja jata hai, aur
+   {ok:true} aane par hi panel khulta hai; wahi password is session
+   ki memory me Publish ke liye rakha jata hai.
+   Purana local auth data (hn_admin_auth_v1) load par clear kar
+   diya jata hai taaki jinke phone par galat local password set hai
+   wo bhi sahi password daal kar login kar sakein.
+   Publish bhi isi server step se hota hai: panel sirf password +
+   content bhejta hai, server password check karke site update
+   karta hai. Koi access credential panel me, kisi file me, ya
+   browser storage me NAHI rakha jata. */
 var HN_PUBLISH_URL="https://script.google.com/macros/s/AKfycbyGk-WIo0H_lxljLTSK4hB-99wXSgOm3e1DCIEWWzOaiEcEGwY1OSHihx1dwG-v9SpW/exec";
 var HN_SESSION_PW=""; /* sirf is session ki memory me — kahin save nahi hota */
-function fnvHash(str){
-  var h=0x811c9dc5;
-  for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=(h*0x01000193)>>>0; }
-  return "fnv"+h.toString(16);
+function hnClearOldAuth(){
+  try{ localStorage.removeItem("hn_admin_auth_v1"); }catch(e){}
 }
-function sha256Hex(str){
-  if(window.crypto&&crypto.subtle&&window.TextEncoder){
-    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(buf){
-      return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
-    });
-  }
-  return Promise.resolve(fnvHash(str));
-}
-function getAuth(){
-  try{ return JSON.parse(localStorage.getItem(HN_AUTH_KEY)||"null"); }catch(e){ return null; }
-}
-function saveAuth(pw){
-  var salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
-  return sha256Hex(salt+"::"+pw).then(function(hash){
-    try{ localStorage.setItem(HN_AUTH_KEY,JSON.stringify({salt:salt,hash:hash})); }catch(e){}
-  });
-}
-async function checkPw(pw){
-  var a=getAuth(); if(!a) return false;
-  if(a.hash===fnvHash(a.salt+"::"+pw)) return true;
-  var h=await sha256Hex(a.salt+"::"+pw);
-  return h===a.hash;
+hnClearOldAuth();
+function hnVerifyPassword(pw){
+  var body="action=verify&password="+encodeURIComponent(pw);
+  return fetch(HN_PUBLISH_URL,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=utf-8"},body:body})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ return !!(j&&j.ok===true); })
+    .catch(function(){ return false; });
 }
 /* ---------- admin UI ---------- */
 function collectPoliciesFromAdmin(){
@@ -4239,23 +4228,45 @@ function initAdmin(){
     document.querySelectorAll(".adm-sec").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-sec")===b.getAttribute("data-tab"));});
     window.scrollTo({top:0,behavior:"smooth"});
   });
-  /* first-time setup detection — is device par password bana hai ya nahi */
-  if(!getAuth()){ $("admPass2").style.display=""; $("admPass2Lbl").style.display=""; $("admLockText").textContent="Pehli baar setup: is device ke liye naya admin password banayein."; }
-  $("admUnlockBtn").addEventListener("click",async function(){
-    var p=$("admPass").value, p2=$("admPass2").value, st=$("admLockStatus");
-    if(p.length<6){st.textContent="Password kam se kam 6 characters ka rakhein.";return;}
-    if(!getAuth()){
-      if(p!==p2){st.textContent="Dono password ek jaise nahi hain. Dobara check karein.";return;}
-      await saveAuth(p);
-      HN_SESSION_PW=p;
-      st.textContent=""; $("admLock").style.display="none"; $("admMain").style.display=""; buildAdmin();
-      $("admPubStatus").textContent="Setup ho gaya. Ab changes karke Publish dabayein.";
-      return;
-    }
-    var ok=await checkPw(p);
-    if(ok){ HN_SESSION_PW=p; st.textContent=""; $("admLock").style.display="none"; $("admMain").style.display=""; buildAdmin(); }
-    else { st.textContent="Galat password. Dobara try karein."; }
+  /* Purana local auth data load par clear — password sirf server se verify hoga */
+  hnClearOldAuth();
+  $("admUnlockBtn").addEventListener("click",function(){
+    var p=$("admPass").value, st=$("admLockStatus"), btn=$("admUnlockBtn");
+    if(!p){ st.textContent="Password galat hai, sahi password daalein"; return; }
+    btn.disabled=true;
+    var oldTxt=btn.textContent;
+    btn.textContent="⏳ Password check ho raha hai…";
+    st.textContent="Password check ho raha hai…";
+    hnVerifyPassword(p).then(function(ok){
+      btn.disabled=false; btn.textContent=oldTxt;
+      if(ok){
+        HN_SESSION_PW=p;
+        st.textContent="";
+        $("admPass").value="";
+        $("admLock").style.display="none"; $("admMain").style.display=""; buildAdmin();
+      } else {
+        HN_SESSION_PW="";
+        st.textContent="Password galat hai, sahi password daalein";
+      }
+    });
   });
+  $("admPass").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){ e.preventDefault(); $("admUnlockBtn").click(); }
+  });
+  var admLogoutBtn=$("admLogoutBtn");
+  if(admLogoutBtn){
+    admLogoutBtn.addEventListener("click",function(){
+      HN_SESSION_PW="";
+      hnClearOldAuth();
+      var pwEl=$("admPass"); if(pwEl) pwEl.value="";
+      var lockSt=$("admLockStatus"); if(lockSt) lockSt.textContent="";
+      var pubSt=$("admPubStatus"); if(pubSt) pubSt.textContent="";
+      var banner=$("admLiveBanner"); if(banner) banner.classList.remove("show");
+      $("admMain").style.display="none";
+      $("admLock").style.display="";
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  }
   $("admAddSvc").addEventListener("click",function(){
     if(!C) C=defaults(); C.services=C.services||[]; C.services.push({img:"hero-team",alt:"New service",en:"New Service",hi:"",desc:"",form:"New Service"});
     polCache=collectPoliciesFromAdmin(); buildAdmin();
